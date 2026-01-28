@@ -1,10 +1,11 @@
 import React, { useEffect } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Animated } from 'react-native';
-import { useRouter, Link } from 'expo-router';
+import { useNavigation } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { FontAwesome } from '@expo/vector-icons';
 
 const SuccessScreen = () => {
-  const router = useRouter();
+  const navigation = useNavigation();
   const scaleAnim = new Animated.Value(0);
   const fadeAnim = new Animated.Value(0);
   const buttonFadeAnim = new Animated.Value(0);
@@ -12,7 +13,6 @@ const SuccessScreen = () => {
   useEffect(() => {
     // Sequence of animations
     Animated.sequence([
-      // Scale and fade in checkmark
       Animated.parallel([
         Animated.spring(scaleAnim, {
           toValue: 1,
@@ -26,7 +26,6 @@ const SuccessScreen = () => {
           useNativeDriver: true,
         }),
       ]),
-      // Fade in button after checkmark animation
       Animated.timing(buttonFadeAnim, {
         toValue: 1,
         duration: 500,
@@ -37,7 +36,6 @@ const SuccessScreen = () => {
   }, []);
 
   const handleContinue = () => {
-    // Fade out animation before navigation
     Animated.parallel([
       Animated.timing(fadeAnim, {
         toValue: 0,
@@ -50,16 +48,12 @@ const SuccessScreen = () => {
         useNativeDriver: true,
       }),
     ]).start(() => {
-      router.push('/HomeScreen');
+      navigation.navigate('HomeScreen');
     });
   };
 
   return (
     <SafeAreaView style={styles.container}>
-      <Link href=".." style={styles.backButton}>
-        <Text style={styles.backButtonText}>← Back</Text>
-      </Link>
-
       <Animated.View
         style={[
           styles.content,
@@ -69,8 +63,7 @@ const SuccessScreen = () => {
           },
         ]}
       >
-        <Text style={styles.icon}>✅</Text>
-        <Text style={styles.moneyIcon}>💰</Text>
+        <FontAwesome name="check-circle" size={80} color="#4CAF50" style={styles.icon} />
         <Text style={styles.title}>Wallet Created Successfully!</Text>
         <Text style={styles.subtitle}>Your digital wallet is ready to use</Text>
       </Animated.View>
@@ -91,7 +84,7 @@ const SuccessScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#1A1A1A',
+    backgroundColor: '#FFBF00',
     justifyContent: 'center',
     alignItems: 'center',
     padding: 20,
@@ -100,9 +93,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 40,
   },
-  logo: {
-    fontSize: 100,
-    marginBottom: 20,
+  icon: {
+    marginBottom: 10,
   },
   title: {
     fontSize: 28,
@@ -110,14 +102,6 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginBottom: 10,
     fontWeight: '600',
-  },
-  icon: {
-    fontSize: 80,
-    marginBottom: 10,
-  },
-  moneyIcon: {
-    fontSize: 60,
-    marginBottom: 20,
   },
   subtitle: {
     fontSize: 16,
@@ -140,15 +124,6 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 18,
     fontWeight: '600',
-  },
-  backButton: {
-    position: 'absolute',
-    top: 40,
-    left: 20,
-  },
-  backButtonText: {
-    color: '#4CAF50',
-    fontSize: 16,
   },
 });
 

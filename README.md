@@ -1,90 +1,88 @@
-# SmartSpend - Digital Wallet App
+# Trakify - Smart Expense Tracker  
 
-SmartSpend is a modern digital wallet application built with React Native and Expo, designed to help users manage their finances in Nigerian Naira (₦) with ease and security.
+Trakify is a modern **budgeting and expense tracking** application built with **React Native and Expo**, designed to help users **monitor spending, set budgets, and track transactions** effortlessly.  
 
-## Features
+## Features 
 
-- 🔐 Secure Authentication System
-- 💰 Digital Wallet Management in Naira (₦)
-- 💳 Transaction Tracking & History
-- 📊 Balance Overview with Real-time Updates
-- 🔄 Recent Transactions Dashboard
-- 📱 Smooth Animations & Modern UI
-- ⚡ Quick Navigation Between Screens
+- 💳 Expense & Income Tracking – Monitor daily spending and earnings  
+- 📊 Spending Frequency Graphs – Visualize financial habits with charts  
+- 🎯 Budget Management – Set and manage monthly budgets  
+- 🔄 Recent Transactions Dashboard – View and categorize expenses  
+- 🏦 Wallet Balance Overview – Keep track of your financial health  
+- 🏠 Intuitive User Interface – Smooth navigation with beautiful UI/UX  
+- 🔐 Secure Authentication – Login and account management  
 
-## Tech Stack
+## Tech Stack  
 
-- React Native
-- Expo Router for Navigation
-- TypeScript for Type Safety
-- Context API for State Management
-- React Native Animations for Smooth UX
+- React Native  
+- Expo Router – Seamless navigation  
+- TypeScript – For type safety  
+-*Context API – State management  
+- React Native Animations – Enhanced user experience  
 
-## Getting Started
+## Getting Started  
 
-### Prerequisites
+### Prerequisites  
 
-- Node.js (v14 or higher)
-- npm or yarn
-- Expo CLI
-- iOS Simulator or Android Emulator
+- Node.js (v14 or higher)  
+- npm or yarn  
+- Expo CLI  
+- iOS Simulator or Android Emulator  
 
-### Installation
+### Installation  
 
-1. Clone the repository
-2. Install dependencies: `npm install`
-3. Start the app: `npx expo start`
+1. Clone the repository  
+2. Install dependencies: `npm install`  
+3. Start the app: `npx expo start`  
 
-### Test Account
+### Test Account  
 
-To test the app, use these credentials:
-- Email: nwankwoala@gmail.com
-- Password: 08033066236
+To explore the app, use:  
+- Email: pelumi4real85@gmail.com  
+- Password: 0123456789  
 
-## App Features
+## App Features  
 
-### User Authentication
-- Login with email and password
-- New user registration with validation
-- Secure session management
+### Authentication  
+- Login/Register** securely with email and password  
+- Persistent session management  
 
-### Wallet Features
-- Set initial wallet balance
-- View current balance in Naira (₦)
-- Track income and expenses
-- View transaction history
-- Filter transactions by date
+### Expense & Budget Tracking  
+- Set initial wallet balance 
+- View and edit monthly budgets  
+- Track expenses and categorize transactions
+- View detailed transaction history  
 
-### User Interface
-- Dark theme design
-- Animated transitions
-- Responsive layout
-- User-friendly navigation
+### Interactive User Interface  
+- Modern UI with smooth animations  
+- Spending insights through charts  
+- Simple and efficient navigation 
 
-## App Screens
+## App Screens  
 
-- 🏠 Home Screen: Dashboard with balance and recent transactions
-- 🔐 Login Screen: User authentication
-- 📝 Registration Screen: New user signup
-- 💰 Wallet Balance Screen: Set and manage wallet balance
-- 📊 Transaction Screen: Detailed transaction history
-- ✨ Success Screen: Transaction confirmations
-- 🎯 Onboarding Screen: App introduction for new users
+- 🏠 Home Screen – Dashboard with balance & spending summary  
+- 🔐 Login Screen – Secure authentication  
+- 📝 Registration Screen – User sign-up process  
+- 💰 Wallet Balance Screen – Set and update wallet balance  
+- 📊 Transaction Screen – View detailed transaction logs  
+- 🎯 Budget Screen – Set and track monthly budgets  
+- ✨ Success Screen – Transaction confirmation page  
+- 🚀 Onboarding Screens – Guide new users through the app  
 
-## Contributing
+## Contributing  
 
-1. Fork the repository
-2. Create your feature branch
-3. Commit your changes
-4. Push to the branch
-5. Open a Pull Request
+1. Fork the repository  
+2. Create a feature branch  
+3. Commit changes  
+4. Push to the branch  
+5. Open a Pull Request  
 
-## License
+## License 
 
-This project is licensed under the MIT License
+This project is licensed under the MIT License.  
 
-## Acknowledgments
+## Acknowledgments  
 
-- Built with Expo Router
-- Styled with React Native
-- Powered by React Native Animated
+- Built with React Native & Expo
+- Powered by Expo Router
+- Styled with React Native Animations

@@ -15,7 +15,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [walletBalance, setWalletBalance] = useState(0);
 
   const login = (email: string, password: string) => {
-    if (email === 'nwankwoala@gmail.com' && password === '08033066236') {
+    if (email === 'pelumi4real85@gmail.com' && password === '0123456789') {
       setIsAuthenticated(true);
       return true;
     }

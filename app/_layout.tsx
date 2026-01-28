@@ -21,6 +21,8 @@ export default function RootLayout() {
         <Stack.Screen name="WalletBalanceScreen" />
         <Stack.Screen name="SuccessScreen" />
         <Stack.Screen name="TransactionScreen" />
+        <Stack.Screen name="ProfileScreen" />
+        <Stack.Screen name="BudgetScreen" />
       </Stack>
     </AuthProvider>
   );

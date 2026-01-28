@@ -1,180 +1,120 @@
-// app/transaction.tsx
-import { useRouter } from 'expo-router';
 import React from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  SafeAreaView,
-  TouchableOpacity,
-  ScrollView,
-} from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, FlatList, SafeAreaView, StatusBar } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { FontAwesome } from '@expo/vector-icons';
 
-interface Transaction {
-  id: string;
-  type: string;
-  description: string;
-  amount: number;
-  icon: string;
-  color: string;
-}
-
-const transactions: Transaction[] = [
-  {
-    id: '1',
-    type: 'Business',
-    description: 'Store Checked',
-    amount: -444500,
-    icon: '🏪',
-    color: '#4CAF50'
-  },
-  {
-    id: '2',
-    type: 'Food',
-    description: 'A Piece of Burger',
-    amount: -45000,
-    icon: '🍔',
-    color: '#FFA726'
-  },
-  {
-    id: '3',
-    type: 'Service',
-    description: 'Oil Change',
-    amount: -374450,
-    icon: '🔧',
-    color: '#29B6F6'
-  }
+const transactions = [
+  { id: '1', category: 'Shopping', description: 'Buy some grocery', amount: -12000, time: '10:00 AM', icon: 'shopping-bag', color: '#FFE4C4', iconColor: '#FF9500' },
+  { id: '2', category: 'Subscription', description: 'Udemy+ Annual..', amount: -8000, time: '03:30 PM', icon: 'play-circle', color: '#E0F7E6', iconColor: '#4CD964' },
+  { id: '3', category: 'Food', description: 'Buy a noodles', amount: -3200, time: '07:30 PM', icon: 'cutlery', color: '#FFE0E0', iconColor: '#FF3B30' },
+  { id: '4', category: 'Stipend', description: 'Stipend for July', amount: 50000, time: '04:30 PM', icon: 'money', color: '#E0F7E6', iconColor: '#4CD964' },
+  { id: '5', category: 'Transportation', description: 'Keke', amount: -1800, time: '08:30 PM', icon: 'car', color: '#E0F7E6', iconColor: '#4CD964' },
 ];
 
 const TransactionScreen = () => {
-  const router = useRouter();
-  const netBalance = 313500;
+  const navigation = useNavigation();
   
-  const renderDateFilter = () => {
-    const dates = ['All', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
-    
-    return (
-      <ScrollView 
-        horizontal 
-        showsHorizontalScrollIndicator={false}
-        style={styles.dateFilter}
-      >
-        {dates.map((date, index) => (
-          <TouchableOpacity 
-            key={date}
-            style={[
-              styles.dateItem,
-              index === 0 && styles.activeDateItem
-            ]}
-          >
-            <Text style={[
-              styles.dateText,
-              index === 0 && styles.activeDateText
-            ]}>
-              {date}
-            </Text>
-          </TouchableOpacity>
-        ))}
-      </ScrollView>
-    );
-  };
-
-  const renderTransaction = (transaction: Transaction) => (
-    <TouchableOpacity key={transaction.id} style={styles.transactionItem}>
-      <View style={[styles.iconContainer, { backgroundColor: transaction.color }]}>
-        <Text style={styles.icon}>{transaction.icon}</Text>
+  const renderItem = ({ item, index, section }) => (
+    <View style={styles.transactionItem}>
+      <View style={[styles.iconContainer, { backgroundColor: item.color }]}>
+        <FontAwesome name={item.icon} size={20} color={item.iconColor} />
       </View>
-      <View style={styles.transactionInfo}>
-        <Text style={styles.transactionDescription}>{transaction.description}</Text>
-        <Text style={styles.transactionAmount}>
-          {transaction.amount.toLocaleString('en-NG', {
-            style: 'currency',
-            currency: 'NGN',
-            minimumFractionDigits: 0
-          })}
+      <View style={styles.transactionDetails}>
+        <Text style={styles.transactionCategory}>{item.category}</Text>
+        <Text style={styles.transactionDescription}>{item.description}</Text>
+      </View>
+      <View style={styles.amountContainer}>
+        <Text style={[
+          styles.transactionAmount, 
+          item.amount < 0 ? styles.expense : styles.income
+        ]}>
+          {item.amount < 0 ? `- ₦${Math.abs(item.amount).toLocaleString()}` : `+ ₦${item.amount.toLocaleString()}`}
         </Text>
+        <Text style={styles.timeText}>{item.time}</Text>
       </View>
-    </TouchableOpacity>
+    </View>
   );
+
+  const renderSectionHeader = ({ section }) => (
+    <View style={styles.sectionHeader}>
+      <Text style={styles.sectionHeaderText}>{section.title}</Text>
+    </View>
+  );
+
+  const sections = [
+    { title: 'Today', data: transactions.slice(0, 3) },
+    { title: 'Yesterday', data: transactions.slice(3, 5) }
+  ];
 
   return (
     <SafeAreaView style={styles.container}>
+      <StatusBar barStyle="dark-content" />
+      
+      {/* Header */}
       <View style={styles.header}>
-        <View style={styles.headerTop}>
-          <TouchableOpacity onPress={() => router.back()}>
-            <Text style={styles.backButton}>←</Text>
-          </TouchableOpacity>
-          <Text style={styles.title}>Transaction Recap</Text>
-          <View style={styles.headerActions}>
-            <TouchableOpacity style={styles.headerButton}>
-              <Text>🔍</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.headerButton}>
-              <Text>⚙️</Text>
-            </TouchableOpacity>
-          </View>
+        <View style={styles.dropdownContainer}>
+          <Text style={styles.monthText}>Month</Text>
+          <FontAwesome name="chevron-down" size={14} color="#4CD964" />
         </View>
-        {renderDateFilter()}
+        <TouchableOpacity>
+          <FontAwesome name="bars" size={20} color="#000" />
+        </TouchableOpacity>
       </View>
 
-      <ScrollView>
-        <View style={styles.balanceCard}>
-          <Text style={styles.balanceLabel}>Net Balance</Text>
-          <Text style={styles.balance}>
-            ₦ {netBalance.toLocaleString()}
-          </Text>
-          <View style={styles.balanceActions}>
-            <TouchableOpacity style={styles.balanceButton}>
-              <Text style={styles.balanceButtonText}>Income</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.balanceButton}>
-              <Text style={styles.balanceButtonText}>Expense</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
+      {/* Financial Report Button */}
+      <TouchableOpacity style={styles.reportButton}>
+        <Text style={styles.reportButtonText}>See your financial report</Text>
+        <FontAwesome name="chevron-right" size={16} color="#4CD964" />
+      </TouchableOpacity>
 
-        <View style={styles.transactionList}>
-          <Text style={styles.listTitle}>Transaction List</Text>
-          {transactions.map(renderTransaction)}
-        </View>
+      {/* Today Section */}
+<Text style={styles.sectionTitle}>Today</Text>
+<View>
+  {sections[0].data.map((item, index) => (
+    <View key={item.id || `today-${index}`}>
+      {renderItem({ item, index })}
+    </View>
+  ))}
+</View>
 
-        <View style={styles.categoriesSection}>
-          <Text style={styles.categoriesTitle}>Categories</Text>
-          <View style={styles.chartContainer}>
-            <View style={styles.placeholderChart} />
-            <View style={styles.legend}>
-              <View style={styles.legendItem}>
-                <View style={[styles.legendDot, { backgroundColor: '#4CAF50' }]} />
-                <Text style={styles.legendText}>Business</Text>
-              </View>
-              <View style={styles.legendItem}>
-                <View style={[styles.legendDot, { backgroundColor: '#FFA726' }]} />
-                <Text style={styles.legendText}>Food</Text>
-              </View>
-              <View style={styles.legendItem}>
-                <View style={[styles.legendDot, { backgroundColor: '#29B6F6' }]} />
-                <Text style={styles.legendText}>Service</Text>
-              </View>
-            </View>
-          </View>
-        </View>
-      </ScrollView>
+{/* Yesterday Section */}
+<Text style={styles.sectionTitle}>Yesterday</Text>
+<View>
+  {sections[1].data.map((item, index) => (
+    <View key={item.id || `yesterday-${index}`}>
+      {renderItem({ item, index })}
+    </View>
+  ))}
+</View>
 
-      <View style={styles.tabBar}>
-        <TouchableOpacity style={styles.tabItem}>
-          <Text style={styles.tabIcon}>🏠</Text>
+      {/* Bottom Navigation */}
+      <View style={styles.bottomNavigation}>
+        <TouchableOpacity 
+        style={styles.navItem}
+        onPress={() => navigation.navigate('HomeScreen')}>
+          <FontAwesome name="home" size={24} color="#AAAAAA" />
+          <Text style={styles.navText}>Home</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.tabItem}>
-          <Text style={styles.tabIcon}>📊</Text>
+        <TouchableOpacity style={styles.navItem}>
+          <FontAwesome name="exchange" size={24} color="#00A86B" />
+          <Text style={[styles.navText, styles.activeNavText]}>Transaction</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={[styles.tabItem, styles.addButton]}>
-          <Text style={styles.addButtonText}>+</Text>
+        <TouchableOpacity style={styles.addButton}
+        onPress={() => navigation.navigate('WalletBalanceScreen')}
+        >
+          <FontAwesome name="plus" size={24} color="#FFFFFF" />
         </TouchableOpacity>
-        <TouchableOpacity style={styles.tabItem}>
-          <Text style={styles.tabIcon}>💰</Text>
+        <TouchableOpacity style={styles.navItem}
+        onPress={() => navigation.navigate('BudgetScreen')}
+        >
+          <FontAwesome name="pie-chart" size={24} color="#AAAAAA" />
+          <Text style={styles.navText}>Budget</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.tabItem}>
-          <Text style={styles.tabIcon}>⚙️</Text>
+        <TouchableOpacity style={styles.navItem}
+        onPress={() => navigation.navigate('ProfileScreen')}
+        >
+          <FontAwesome name="user" size={20} color="#AAAAAA" />
+          <Text style={styles.navText}>Profile</Text>
         </TouchableOpacity>
       </View>
     </SafeAreaView>
@@ -182,196 +122,132 @@ const TransactionScreen = () => {
 };
 
 const styles = StyleSheet.create({
-    container: {
-      flex: 1,
-      backgroundColor: '#000000',
-    },
-    header: {
-      paddingTop: 20,
-    },
-    headerTop: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      paddingHorizontal: 20,
-    },
-    backButton: {
-      color: '#fff',
-      fontSize: 24,
-    },
-    title: {
-      color: '#fff',
-      fontSize: 18,
-      fontWeight: 'bold',
-    },
-    headerActions: {
-      flexDirection: 'row',
-      gap: 15,
-    },
-    headerButton: {
-      padding: 5,
-    },
-    dateFilter: {
-      paddingHorizontal: 20,
-      marginTop: 20,
-    },
-    dateItem: {
-      paddingHorizontal: 20,
-      paddingVertical: 8,
-      marginRight: 10,
-      borderRadius: 20,
-      backgroundColor: '#1A1A1A',
-    },
-    activeDateItem: {
-      backgroundColor: '#4CAF50',
-    },
-    dateText: {
-      color: '#fff',
-      fontSize: 14,
-    },
-    activeDateText: {
-      fontWeight: 'bold',
-    },
-    balanceCard: {
-      margin: 20,
-      padding: 20,
-      backgroundColor: '#1A1A1A',
-      borderRadius: 15,
-    },
-    balanceLabel: {
-      color: '#666',
-      marginBottom: 5,
-    },
-    balance: {
-      color: '#fff',
-      fontSize: 24,
-      fontWeight: 'bold',
-      marginBottom: 15,
-    },
-    balanceActions: {
-      flexDirection: 'row',
-      gap: 10,
-    },
-    balanceButton: {
-      flex: 1,
-      paddingVertical: 10,
-      backgroundColor: '#333',
-      borderRadius: 8,
-      alignItems: 'center',
-    },
-    balanceButtonText: {
-      color: '#fff',
-      fontSize: 14,
-    },
-    transactionList: {
-      paddingHorizontal: 20,
-    },
-    listTitle: {
-      color: '#fff',
-      fontSize: 18,
-      fontWeight: 'bold',
-      marginBottom: 15,
-    },
-    transactionItem: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      padding: 15,
-      backgroundColor: '#1A1A1A',
-      borderRadius: 12,
-      marginBottom: 10,
-    },
-    iconContainer: {
-      width: 40,
-      height: 40,
-      borderRadius: 20,
-      justifyContent: 'center',
-      alignItems: 'center',
-      marginRight: 15,
-    },
-    icon: {
-      fontSize: 20,
-    },
-    transactionInfo: {
-      flex: 1,
-    },
-    transactionDescription: {
-      color: '#fff',
-      fontSize: 16,
-      marginBottom: 4,
-    },
-    transactionAmount: {
-      color: '#FF5252',
-      fontSize: 14,
-    },
-    categoriesSection: {
-      padding: 20,
-    },
-    categoriesTitle: {
-      color: '#fff',
-      fontSize: 18,
-      fontWeight: 'bold',
-      marginBottom: 15,
-    },
-    chartContainer: {
-      backgroundColor: '#1A1A1A',
-      borderRadius: 15,
-      padding: 20,
-      alignItems: 'center',
-    },
-    placeholderChart: {
-      width: 150,
-      height: 150,
-      borderRadius: 75,
-      backgroundColor: '#4CAF50',
-      marginBottom: 20,
-    },
-    legend: {
-      width: '100%',
-      flexDirection: 'row',
-      justifyContent: 'space-around',
-    },
-    legendItem: {
-      flexDirection: 'row',
-      alignItems: 'center',
-    },
-    legendDot: {
-      width: 8,
-      height: 8,
-      borderRadius: 4,
-      marginRight: 5,
-    },
-    legendText: {
-      color: '#fff',
-      fontSize: 12,
-    },
-    tabBar: {
-      flexDirection: 'row',
-      justifyContent: 'space-around',
-      alignItems: 'center',
-      backgroundColor: '#1A1A1A',
-      paddingVertical: 15,
-      paddingBottom: 30,
-    },
-    tabItem: {
-      alignItems: 'center',
-    },
-    tabIcon: {
-      fontSize: 24,
-    },
-    addButton: {
-      backgroundColor: '#4CAF50',
-      width: 50,
-      height: 50,
-      borderRadius: 25,
-      justifyContent: 'center',
-      alignItems: 'center',
-      marginTop: -25,
-    },
-    addButtonText: {
-      color: '#fff',
-      fontSize: 24,
-      fontWeight: 'bold',
-    },
-  });
-  
-  export default TransactionScreen;
+  container: {
+    flex: 1,
+    backgroundColor: '#FFBF00',
+    paddingHorizontal: 15,
+  },
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: 15,
+    marginBottom: 15,
+  },
+  dropdownContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  monthText: {
+    fontSize: 16,
+    fontWeight: '500',
+    marginRight: 5,
+  },
+  reportButton: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    backgroundColor: '#E0F7E6',
+    padding: 15,
+    borderRadius: 10,
+    marginBottom: 20,
+  },
+  reportButtonText: {
+    color: '#4CD964',
+    fontSize: 16,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginBottom: 10,
+  },
+  transactionItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFF',
+    padding: 15,
+    borderRadius: 15,
+    marginBottom: 10,
+  },
+  iconContainer: {
+    width: 40,
+    height: 40,
+    borderRadius: 10,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 15,
+  },
+  transactionDetails: {
+    flex: 1,
+  },
+  transactionCategory: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    marginBottom: 4,
+  },
+  transactionDescription: {
+    fontSize: 14,
+    color: '#757575',
+  },
+  amountContainer: {
+    alignItems: 'flex-end',
+  },
+  transactionAmount: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    marginBottom: 4,
+  },
+  timeText: {
+    fontSize: 12,
+    color: '#757575',
+  },
+  expense: {
+    color: '#FF3B30',
+  },
+  income: {
+    color: '#4CD964',
+  },
+  bottomNavigation: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    backgroundColor: '#FFF',
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+  },
+  navItem: {
+    alignItems: 'center',
+  },
+  navText: {
+    fontSize: 12,
+    color: '#757575',
+    marginTop: 5,
+  },
+  activeNavText: {
+    color: '#4CD964',
+  },
+  addButton: {
+    backgroundColor: '#4CD964',
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: -25,
+  },
+  sectionHeader: {
+    paddingVertical: 5,
+  },
+  sectionHeaderText: {
+    fontSize: 18,
+    fontWeight: 'bold',
+  }
+});
+
+export default TransactionScreen;

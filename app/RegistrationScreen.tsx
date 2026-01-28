@@ -8,10 +8,10 @@ import {
   ScrollView,
   Alert 
 } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useNavigation } from '@react-navigation/native';
 
 const RegistrationScreen = () => {
-  const router = useRouter();
+  const navigation = useNavigation();
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -20,7 +20,7 @@ const RegistrationScreen = () => {
     confirmPassword: '',
   });
 
-  const handleChange = (name: string, value: string) => {
+  const handleChange = (name, value) => {
     setFormData(prev => ({
       ...prev,
       [name]: value
@@ -56,7 +56,7 @@ const RegistrationScreen = () => {
 
   const handleNext = () => {
     if (validateForm()) {
-      router.push('/WalletBalanceScreen');
+      navigation.navigate('WalletBalanceScreen');
     }
   };
 
@@ -64,7 +64,7 @@ const RegistrationScreen = () => {
     <ScrollView style={styles.container}>
       <TouchableOpacity 
         style={styles.backButton}
-        onPress={() => router.back()}
+        onPress={() => navigation.goBack()}
       >
         <View style={styles.backArrow} />
       </TouchableOpacity>
@@ -140,7 +140,7 @@ const RegistrationScreen = () => {
       <View style={styles.footer}>
         <View style={styles.loginContainer}>
           <Text style={styles.loginText}>Already have an account? </Text>
-          <TouchableOpacity onPress={() => router.push('/LoginScreen')}>
+          <TouchableOpacity onPress={() => navigation.navigate('LoginScreen')}>
             <Text style={styles.loginLink}>Login</Text>
           </TouchableOpacity>
         </View>
@@ -159,64 +159,32 @@ const RegistrationScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#000',
+    backgroundColor: '#FFBF00',
     padding: 20,
-  },
-  backButton: {
-    width: 40,
-    height: 40,
-    backgroundColor: '#1A1A1A',
-    borderRadius: 20,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: 20,
-  },
-  backArrow: {
-    width: 12,
-    height: 12,
-    borderLeftWidth: 2,
-    borderBottomWidth: 2,
-    borderColor: '#fff',
-    transform: [{ rotate: '45deg' }],
-    marginLeft: 4,
-  },
-  logoContainer: {
-    alignItems: 'center',
-    marginBottom: 16,
-  },
-  logo: {
-    width: 48,
-    height: 48,
-    backgroundColor: '#1DB954',
-    borderRadius: 8,
   },
   title: {
     fontSize: 24,
-    color: '#fff',
-    textAlign: 'center',
-    marginBottom: 30,
-  },
-  form: {
-    marginBottom: 30,
-  },
-  inputContainer: {
+    fontWeight: 'bold',
     marginBottom: 20,
-  },
-  label: {
-    color: '#fff',
-    fontSize: 14,
-    marginBottom: 8,
+    textAlign: 'center',
   },
   input: {
-    backgroundColor: '#1A1A1A',
-    borderRadius: 8,
+    width: '100%',
+    backgroundColor: '#FFF',
     padding: 15,
-    color: '#fff',
-    fontSize: 16,
+    borderRadius: 10,
+    marginBottom: 10,
   },
-  footer: {
-    marginTop: 'auto',
-    marginBottom: 20,
+  button: {
+    backgroundColor: '#009A3E',
+    padding: 15,
+    borderRadius: 10,
+    width: '100%',
+    alignItems: 'center',
+  },
+  buttonText: {
+    color: '#FFF',
+    fontSize: 16,
   },
   loginContainer: {
     flexDirection: 'row',
@@ -224,23 +192,12 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   loginText: {
-    color: '#fff',
+    color: '#000',
     fontSize: 14,
   },
   loginLink: {
-    color: '#1DB954',
-    fontSize: 14,
-  },
-  button: {
-    backgroundColor: '#1DB954',
-    padding: 16,
-    borderRadius: 8,
-    alignItems: 'center',
-  },
-  buttonText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '600',
+    color: '#007B55',
+    fontWeight: 'bold',
   },
 });
 
